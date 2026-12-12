@@ -1,0 +1,38 @@
+[
+  {
+    "edition": "Lite",
+    "version": "2.2.4",
+    "release_tag": "2.2.4",
+    "release_asset": "ChatReverse-Lite-2.2.4.apk",
+    "size_bytes": 5042933,
+    "size_mb": 4.81,
+    "sha256": "affbf5862217bf6da4edd0ebfb8914722aea24368fee9c1cdfc515362bf9226b",
+    "release_status_checked": "2026-12-12",
+    "published_on_github_releases": true,
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.2.4"
+  },
+  {
+    "edition": "Standard",
+    "version": "2.3.0",
+    "release_tag": "2.3.0",
+    "release_asset": "ChatReverse-Standard-2.3.0.apk",
+    "size_bytes": 5092145,
+    "size_mb": 4.86,
+    "sha256": "d532003685e418d05390b63a4bdcd8630ecb06e0bd74df5cff69c513d2f0fc4c",
+    "release_status_checked": "2026-12-12",
+    "published_on_github_releases": true,
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.3.0"
+  },
+  {
+    "edition": "Pro",
+    "version": "2.4.3",
+    "release_tag": "2.4.3",
+    "release_asset": "ChatReverse-Pro-2.4.3.apk",
+    "size_bytes": 11332036,
+    "size_mb": 10.81,
+    "sha256": "411c33ac6cb30821625a90362ebf9d4339cb8f8e82ab6e4c01a5cb409ca997d1",
+    "release_status_checked": "2026-12-12",
+    "published_on_github_releases": true,
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.4.3"
+  }
+]
