@@ -1,22 +1,26 @@
-# ChatReverse Official Website — Original Design, Fixed & Hardened
+# ChatReverse Official Website
 
-Upload these five files to the root of the GitHub Pages website repository, replacing the previous website files:
+This package restores the original ChatReverse website design from the supplied ZIP and applies targeted fixes without redesigning its layout or branding.
+
+## Upload
+
+Upload these five files to the root of the GitHub Pages website repository, replacing the existing website files:
 
 - `index.html`
 - `styles.css`
 - `app.js`
-- `SECURITY.md`
 - `README.md`
+- `SECURITY.md`
 
-Enable GitHub Pages: **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
+Keep GitHub Pages configured to deploy from the intended branch and `/ (root)`.
 
-## Preserved design and fixes
+## What changed
 
-- Keeps the existing ChatReverse Aurora/glass visual direction, page sections, copy, typography, gradients, and phone mockup.
-- Keeps the ChatReverse identity and creator credit in the footer.
-- Adds mobile/desktop overflow safeguards and narrow-screen layout rules.
-- Uses external CSS and JavaScript, safe DOM insertion, and anonymous read-only GitHub API requests.
-- The hero and main download buttons are populated with the verified APK asset URL from the latest published stable release. Clicking downloads the APK directly; it does not send visitors to the GitHub Releases page.
-- If the API cannot verify an APK link, the download buttons are disabled rather than redirecting to a release page.
+- Preserved the original ZIP's layout, colours, typography, hero artwork, cards, preview, release section, privacy section and footer.
+- Fixed narrow-screen horizontal overflow and responsive layout edge cases.
+- Removed inline styles so the strict Content Security Policy can work as intended.
+- Kept the GitHub API integration anonymous and read-only.
+- APK buttons now point to the verified latest APK asset URL, not the GitHub Releases HTML page. If the API cannot verify an APK, the buttons are safely disabled rather than sending visitors to a webpage.
+- The copy/context-menu deterrents remain optional friction only; they are not security protection.
 
-The app repository must be public for anonymous release metadata access. The displayed download figures are GitHub APK asset-download counts, not unique visitors or confirmed installations. The page checks up to 100 releases per request.
+No GitHub token or other secret is required in the website.
