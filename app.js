@@ -1,7 +1,8 @@
 const OWNER="goodtobeannonymous",REPO="ChatReverse",API=`https://api.github.com/repos/${OWNER}/${REPO}/releases`;
 const fmt=n=>Number(n||0).toLocaleString();
 const date=s=>s?new Date(s).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date unavailable";
-const apks=r=>(r.assets||[]).filter(a=>a.name.toLowerCase().endsWith(".apk"));
+const apks=r=>(r.assets||[]).filter(a=>typeof a.name==="string"&&a.name.toLowerCase().endsWith(".apk"));
+const trustedGitHubUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"&&["github.com","objects.githubusercontent.com","release-assets.githubusercontent.com"].includes(u.hostname)?u.href:null;}catch{return null;}};
 async function load(){
  const status=document.getElementById("apiStatus");
  try{
@@ -23,10 +24,16 @@ async function load(){
    left.append(name,sub);right.className="count";b.textContent=fmt(count);right.append(b,document.createTextNode(" downloads"));row.append(left,right);list.append(row);
   });
   const chosen=assets.find(a=>/universal|release/i.test(a.name))||assets[0],btn=document.getElementById("downloadButton"),hero=document.getElementById("heroDownload");
-  if(chosen){btn.href=chosen.browser_download_url;hero.href=chosen.browser_download_url;btn.setAttribute("download",chosen.name);hero.setAttribute("download",chosen.name);document.getElementById("downloadMeta").textContent=`${top.tag_name||top.name} · ${chosen.name} · ${(chosen.size/1048576).toFixed(1)} MB`;}
-  else{btn.href=top.html_url;hero.href=top.html_url;document.getElementById("downloadMeta").textContent="No APK asset found in latest release. Open the release to view its files.";}
+  const apkUrl=chosen?trustedGitHubUrl(chosen.browser_download_url):null;
+  const releaseUrl=trustedGitHubUrl(top.html_url);
+  if(chosen&&apkUrl){btn.href=apkUrl;hero.href=apkUrl;document.getElementById("downloadMeta").textContent=`${top.tag_name||top.name} · ${chosen.name} · ${(chosen.size/1048576).toFixed(1)} MB`;}
+  else if(releaseUrl){btn.href=releaseUrl;hero.href=releaseUrl;document.getElementById("downloadMeta").textContent="Open the official release page to view its files.";}
+  else{throw Error("GitHub returned an unexpected release link.");}
   document.getElementById("downloadDesc").textContent=`Download ChatReverse ${top.tag_name||""} for Android from the official GitHub release.`;
   status.textContent=`Live GitHub data · ${rels.length} published releases checked · APK asset downloads only`;
  }catch(e){status.textContent="Live release statistics are temporarily unavailable. You can still open the official GitHub Releases page to download the app.";status.className="status error";document.getElementById("version").textContent="Unavailable";document.getElementById("date").textContent="Check GitHub Releases";document.getElementById("releaseList").replaceChildren();}
 }
 document.getElementById("year").textContent=new Date().getFullYear();load();
+// Discourage casual copying; this is not a security boundary and cannot prevent source inspection.
+document.addEventListener("contextmenu",event=>event.preventDefault());
+document.addEventListener("copy",event=>{event.preventDefault();});

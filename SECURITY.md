@@ -9,10 +9,13 @@
 - Release information is inserted using safe DOM APIs (`textContent` / `createElement`), not `innerHTML`.
 - External new-tab links use `noopener noreferrer`.
 - Referrer policy is restricted.
+- API-provided download links are accepted only when they use HTTPS and an expected GitHub download hostname.
+- Mobile horizontal overflow is clipped and key grid/flex children can shrink to avoid unintended side-scrolling.
+- Text selection, context-menu and copy events are discouraged as casual-copy deterrents only; they are not security controls and can be bypassed.
 - The page does not collect form input or send visitor data to a backend.
 
 ## Important GitHub Pages limitation
-GitHub Pages is static hosting and does not let a repository owner configure arbitrary HTTP response headers such as `Strict-Transport-Security`, `X-Frame-Options`, `Permissions-Policy`, or a header-based CSP. The CSP in `index.html` is a meta policy. For strongest header-level protection, put a CDN/proxy such as Cloudflare in front of the custom domain and configure security headers there, or use a host that supports response headers. Do not assume an `_headers` file is applied by GitHub Pages.
+GitHub Pages is static hosting and does not let a repository owner configure arbitrary HTTP response headers such as `Strict-Transport-Security`, `X-Frame-Options`, `Permissions-Policy`, or a header-based CSP. The CSP in `index.html` is a meta policy. Inline style attributes were removed so the strict `style-src 'self'` policy does not block the site’s own styling. The unsupported `X-Content-Type-Options` meta declaration was removed; that protection requires an HTTP response header. For strongest header-level protection, put a CDN/proxy such as Cloudflare in front of the custom domain and configure security headers there, or use a host that supports response headers. Do not assume an `_headers` file is applied by GitHub Pages.
 
 ## Protect the GitHub repository and release pipeline
 1. Keep the website repository public only if you intend the site source to be public; never commit secrets.
