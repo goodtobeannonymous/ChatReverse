@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Lite",
+    "version": "2.2.4",
+    "tag": "lite-v2.2.4",
+    "filename": "ChatReverse-Lite-2.2.4.apk",
+    "size": 5042933,
+    "size_mb": 4.81,
+    "sha256": "affbf5862217bf6da4edd0ebfb8914722aea24368fee9c1cdfc515362bf9226b",
+    "description": "Lightweight, speed-focused edition. The supplied APK filename identifies a message-graph fix; detailed source-level changes for this exact 2.2.4 APK were not independently supplied."
+  },
+  {
+    "edition": "Standard",
+    "version": "2.3.0",
+    "tag": "v2.3.0",
+    "filename": "ChatReverse-Standard-2.3.0.apk",
+    "size": 5092145,
+    "size_mb": 4.86,
+    "sha256": "d532003685e418d05390b63a4bdcd8630ecb06e0bd74df5cff69c513d2f0fc4c",
+    "description": "Balanced everyday edition. The supplied 2.3.0 source README describes offline-first local conversation viewing, theme customization, glass appearance controls, launcher icon choices, and local preferences/archive storage."
+  },
+  {
+    "edition": "Pro",
+    "version": "2.4.3",
+    "tag": "pro-v2.4.3",
+    "filename": "ChatReverse-Pro-2.4.3.apk",
+    "size": 11332036,
+    "size_mb": 10.81,
+    "sha256": "411c33ac6cb30821625a90362ebf9d4339cb8f8e82ab6e4c01a5cb409ca997d1",
+    "description": "Feature-rich edition. The supplied 2.4.3 bundle is titled Glass Bubble Edition and documents six selected icon designs, compact selectors, local icon assets, and UI refinements. The supplied Pro ZIP is a web/UI bundle rather than the Android project."
+  }
+]
