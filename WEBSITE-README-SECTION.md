@@ -1,4 +1,3 @@
-[WEBSITE-README-SECTION.md](https://github.com/user-attachments/files/36262134/WEBSITE-README-SECTION.md)
 ## Project website
 
 Official website: https://goodtobeannonymous.github.io/ChatReverse/
