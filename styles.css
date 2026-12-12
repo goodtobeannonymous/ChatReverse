@@ -3,3 +3,73 @@
 @media(max-width:650px){.container{width:min(100% - 34px,500px)}.nav{height:66px}.nav-links,.nav-cta{display:none}.menu-toggle{display:block}.hero{display:flex;flex-direction:column;align-items:flex-start;padding-top:65px;padding-bottom:60px;min-height:0}.hero h1{font-size:49px;letter-spacing:-2.7px}.hero-lead{font-size:14px}.hero-proof{flex-wrap:wrap;font-size:9px}.hero-art{width:100%;height:440px;transform:scale(.88);transform-origin:top center;margin-top:20px;margin-bottom:-35px}.phone{width:235px;height:460px}.chip-top{right:-10px}.chip-bottom{left:-12px;bottom:36px}.hero-scroll{display:none}.intro-strip{padding:22px 0}.intro-strip p{font-size:13px;max-width:290px}.section{padding-top:78px;padding-bottom:78px}.section-heading{display:block;margin-bottom:26px}.section-heading h2{font-size:37px}.section-heading>p{margin-top:13px}.feature-grid{grid-template-columns:1fr 1fr;gap:10px}.feature-card{padding:17px;min-height:220px}.feature-large{grid-column:span 2;grid-row:auto;min-height:300px}.feature-card h3{font-size:15px}.feature-large h3{font-size:20px}.feature-card p{font-size:11px}.edition-section{padding:78px 0}.edition-grid{grid-template-columns:1fr;gap:13px}.edition-card{min-height:0;padding:23px}.edition-card>p{min-height:0}.edition-card ul{margin-bottom:20px}.edition-card h3{font-size:23px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 210px 180px;gap:9px}.gallery-tall{grid-row:span 2}.gallery-wide{grid-column:span 2}.gallery-item>span{left:10px;bottom:10px}.gallery-item>span b{font-size:10px}.gallery-foot{gap:12px;align-items:center}.gallery-foot span{max-width:190px}.install-inner{grid-template-columns:1fr;gap:32px}.install-section{padding:65px 0}.install-inner h2{font-size:38px}.footer-main{align-items:flex-start;flex-direction:column;padding:25px 0;gap:20px}.footer-links{flex-wrap:wrap;gap:15px}.footer-bottom{gap:12px;flex-direction:column}.closing{padding-top:20px;padding-bottom:75px}.closing h2{font-size:40px}.lightbox{padding:20px}.lightbox img{max-width:86vw;max-height:75vh}.lightbox-prev{left:8px}.lightbox-next{right:8px}}
 
 .edition-note{line-height:1.6}
+
+
+/* ── Premium feature cards ── */
+.feature-grid-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature-grid-pro .feature-card{min-height:220px;padding:25px;transition:transform .28s,border-color .28s,background .28s,box-shadow .28s}
+.feature-grid-pro .feature-card:hover{transform:translateY(-5px);border-color:#83b7ff48;background:linear-gradient(145deg,#182744b8,#ffffff06);box-shadow:0 20px 45px #0005,0 0 30px #547cff12}
+.feature-grid-pro .feature-large{grid-row:span 2;min-height:456px}
+.feature-number{display:block;margin-top:17px;color:#7286ad;font-size:8px;font-weight:700;letter-spacing:1.6px}
+.feature-grid-pro .feature-card h3{margin:9px 0 8px}
+.feature-grid-pro .feature-large h3{font-size:22px;margin-top:16px}
+.feature-grid-pro .feature-card p{max-width:310px}
+.feature-grid-pro .feature-icon{box-shadow:inset 0 1px 0 #ffffff12,0 8px 22px #0002}
+.feature-grid-pro .feature-large .mini-chat{padding-top:34px}
+
+/* ── Editorial screenshot gallery ── */
+.gallery-showcase{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:16px}
+.gallery-showcase .gallery-item{display:block;width:100%;height:100%;min-height:0}
+.gallery-featured{min-height:520px;position:relative}
+.gallery-featured-image img{object-fit:cover;object-position:top center}
+.gallery-overlay{position:absolute!important;z-index:3;left:0!important;right:0;bottom:0!important;padding:35px 28px 25px;background:linear-gradient(transparent,#070b16ed 65%);display:flex;flex-direction:column;gap:6px}
+.gallery-overlay small,.gallery-side-card small{font-size:8px;letter-spacing:1.8px;color:#9fc5ff}
+.gallery-overlay b{font:800 23px Manrope,sans-serif;color:#fff;letter-spacing:-.6px}
+.gallery-overlay i{font-style:normal;color:#b7c8e8;font-size:10px}
+.gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:520px}
+.gallery-side-card{min-height:0}
+.gallery-side-card img{object-fit:cover;object-position:top center}
+.gallery-side-card>span{position:absolute;z-index:3;left:0!important;right:0;bottom:0!important;padding:34px 17px 17px;background:linear-gradient(transparent,#070b16ed);display:flex;flex-direction:column;gap:4px}
+.gallery-side-card b{font:700 13px Manrope;color:#fff}
+.gallery-grid-all{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-template-rows:none;gap:13px}
+.gallery-grid-all .gallery-item{min-height:210px}
+.gallery-grid-all .gallery-item img{object-fit:cover;object-position:top center}
+.gallery-grid-all .gallery-item>span{left:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;letter-spacing:0}
+.gallery-grid-all .gallery-item>span small{font-size:8px;letter-spacing:1.2px;color:#9fc5ff}
+.gallery-grid-all .gallery-item>span b{font-size:11px}
+.gallery-count{color:#9bb8e9;font-size:9px;letter-spacing:1.5px}
+.gallery-item:focus-visible{outline:2px solid #8bbcff;outline-offset:3px}
+
+/* ── Direct APK download polish ── */
+.edition-button{width:100%;min-height:48px}
+.edition-button span{font-size:17px}
+.edition-note{line-height:1.6}
+.edition-card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.edition-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.download-caption{font-size:9px;color:#8493b1;text-align:center;margin-top:7px}
+
+@media(max-width:850px){
+ .feature-grid-pro{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature-grid-pro .feature-large{grid-row:span 2}
+ .gallery-showcase{grid-template-columns:1fr 1fr}
+ .gallery-featured{min-height:440px}
+ .gallery-side{min-height:440px}
+ .gallery-grid-all{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:190px}
+}
+@media(max-width:650px){
+ .feature-grid-pro{grid-template-columns:1fr 1fr}
+ .feature-grid-pro .feature-card{min-height:205px;padding:17px}
+ .feature-grid-pro .feature-large{grid-column:span 2;grid-row:auto;min-height:300px}
+ .feature-grid-pro .feature-large h3{font-size:20px}
+ .feature-grid-pro .feature-card h3{font-size:14px}
+ .feature-number{font-size:7px}
+ .gallery-showcase{grid-template-columns:1fr;gap:10px}
+ .gallery-featured{min-height:420px}
+ .gallery-side{grid-template-columns:1fr 1fr;grid-template-rows:210px;min-height:0;gap:10px}
+ .gallery-side-card>span{padding:28px 10px 11px}
+ .gallery-side-card b{font-size:10px}
+ .gallery-grid-all{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:9px}
+ .gallery-grid-all .gallery-item{min-height:190px}
+ .gallery-overlay{padding:28px 16px 17px}
+ .gallery-overlay b{font-size:19px}
+}
