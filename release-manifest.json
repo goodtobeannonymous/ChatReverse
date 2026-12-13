@@ -1,0 +1,35 @@
+[
+  {
+    "edition": "Lite",
+    "version": "2.2.4",
+    "filename": "ChatReverse-Lite-2.2.4.apk",
+    "size_bytes": 5042933,
+    "size_mb": 4.81,
+    "sha256": "affbf5862217bf6da4edd0ebfb8914722aea24368fee9c1cdfc515362bf9226b",
+    "download_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.2.4/ChatReverse-Lite-2.2.4.apk",
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.2.4",
+    "download_count_checked": 2
+  },
+  {
+    "edition": "Standard",
+    "version": "2.3.0",
+    "filename": "ChatReverse-Standard-2.3.0.apk",
+    "size_bytes": 5092145,
+    "size_mb": 4.86,
+    "sha256": "d532003685e418d05390b63a4bdcd8630ecb06e0bd74df5cff69c513d2f0fc4c",
+    "download_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.3.0/ChatReverse-Standard-2.3.0.apk",
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.3.0",
+    "download_count_checked": 3
+  },
+  {
+    "edition": "Pro",
+    "version": "2.4.3",
+    "filename": "ChatReverse-Pro-2.4.3.apk",
+    "size_bytes": 11332036,
+    "size_mb": 10.81,
+    "sha256": "411c33ac6cb30821625a90362ebf9d4339cb8f8e82ab6e4c01a5cb409ca997d1",
+    "download_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.4.3/ChatReverse-Pro-2.4.3.apk",
+    "release_url": "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.4.3",
+    "download_count_checked": 3
+  }
+]
