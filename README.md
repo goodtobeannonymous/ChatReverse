@@ -34,3 +34,16 @@ Copy the package contents into the existing `goodtobeannonymous/ChatReverse` rep
 - GitHub's anonymous API can be rate-limited. If that happens, the three verified edition cards remain available using the repository manifest; only live counters become unavailable.
 - Download counts are GitHub APK asset-download counts, not unique users or confirmed installs.
 - The site connects to GitHub for public release metadata. This is separate from local chat processing inside the Android app.
+
+
+## Follow-up refinement
+- The hero now displays a real Android screenshot from `assets/screenshots/`, not a fabricated phone UI.
+- The public gallery no longer exposes repository-maintenance notes.
+- Browser visitors no longer call the GitHub Releases API directly. A scheduled GitHub Actions workflow refreshes `assets/release-manifest.json` every six hours and after a published release, using the built-in `GITHUB_TOKEN`.
+- The website shows cached aggregate APK download counts. These are GitHub asset download counts, not unique visitors or confirmed installs.
+- The original ChatReverse launcher icon was extracted from the uploaded APK (`res/0H.png`) and added as `assets/chatreverse-app-icon.png`; it is used for the favicon, Apple touch icon and navbar brand.
+- No visitor email addresses are collected. A public static GitHub Pages site cannot identify visitors or send their addresses to the site owner. Any future email list must be voluntary opt-in with clear consent and a privacy notice.
+
+
+## App icon source
+The navbar and site favicon now use the ChatReverse icon extracted from the uploaded Android APK. The original APK was inspected locally; no APK contents are included in this website package.

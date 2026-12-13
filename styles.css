@@ -144,3 +144,21 @@ footer{margin-top:25px;padding:48px 0 22px;border-top:1px solid #ffffff18;backgr
 @media(max-width:520px){.edition-grid{grid-template-columns:1fr}.edition-card:last-child{grid-column:auto}.edition-card{min-height:0;padding:21px 18px}.edition-card>p{min-height:0}.gallery-grid{grid-template-columns:1fr 1fr;gap:8px}.gallery-shot{height:205px}.gallery-shot-tall{height:418px;grid-row:span 2}.footer-main{grid-template-columns:1fr 1fr;gap:24px 17px}.footer-brand,.footer-social{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}}
 @media(max-width:360px){.gallery-grid{grid-template-columns:1fr}.gallery-shot,.gallery-shot-tall{height:260px;grid-row:auto}.footer-main{grid-template-columns:1fr}.footer-brand,.footer-social{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Real Android screenshot hero — replaces the decorative fake app mockup */
+.hero-real-art{min-height:560px;position:relative;display:grid;place-items:center}
+.hero-screenshot-frame{position:relative;z-index:2;width:min(330px,78%);height:535px;margin:0;padding:9px;border-radius:34px;overflow:hidden;background:linear-gradient(145deg,#8493bd88,#ffffff13 42%,#202943);border:1px solid #c8d7ff55;box-shadow:0 30px 90px #0009,0 0 55px #789bff20;transform:rotate(3deg)}
+.hero-screenshot-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:26px}
+.hero-real-art .float{right:-12px;bottom:58px;z-index:3}
+@media(max-width:760px){
+  .hero-real-art{min-height:470px;margin-top:16px}
+  .hero-screenshot-frame{width:min(300px,76%);height:455px}
+  .hero-real-art .float{right:0;bottom:22px}
+}
+@media(max-width:380px){
+  .hero-screenshot-frame{width:82%;height:420px}
+  .hero-real-art .float{right:-2px;max-width:205px}
+}
+
+.logo{object-fit:cover;flex:0 0 auto;padding:0;background:transparent;border:1px solid #ffffff22;box-shadow:0 4px 18px #0003}
