@@ -1,151 +1,222 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16">
-  <meta name="description" content="ChatReverse is an Android conversation-archive viewer for revisiting supported exported chats in a familiar, read-only interface. Compare Lite, Standard and Pro editions.">
-  <meta property="og:title" content="ChatReverse — Revisit every conversation">
-  <meta property="og:description" content="An Android conversation-archive viewer. Import supported exports and revisit conversations in a familiar chat-style interface.">
-  <meta property="og:type" content="website">
-  <title>ChatReverse — Revisit every conversation</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17"><meta name="description" content="ChatReverse — revisit your exported conversations in a beautiful, private chat-style viewer.">
+<title>ChatReverse — Revisit the moments</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style id="chatreverse-footer-polish">
+/* Refined curved teal footer — intentionally scoped to the footer only */
+.footer{
+  --footer-deep:#092f2c;
+  --footer-mid:#10483f;
+  --footer-light:#d9eee7;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:clamp(72px,10vw,130px);
+  padding:clamp(76px,9vw,112px) 0 0;
+  color:var(--footer-light);
+  background:
+    radial-gradient(ellipse at 82% 20%,rgba(111,190,164,.13),transparent 38%),
+    linear-gradient(135deg,var(--footer-mid),var(--footer-deep) 72%);
+  border-top:0;
+}
+.footer-wave{
+  position:absolute;
+  z-index:-1;
+  top:-1px;
+  left:-7%;
+  width:114%;
+  height:clamp(58px,8vw,104px);
+  background:#080d17;
+  border-radius:0 0 50% 50% / 0 0 100% 100%;
+  transform:translateY(-78%);
+  pointer-events:none;
+}
+.footer-inner{position:relative;z-index:1}
+.footer-top{
+  display:grid;
+  grid-template-columns:minmax(220px,1.45fr) repeat(3,minmax(130px,1fr));
+  gap:clamp(24px,4vw,58px);
+  padding:0 0 42px;
+  align-items:start;
+}
+.footer-brand .brand{display:inline-flex;align-items:center;gap:10px;color:#f2fbf7;text-decoration:none}
+.footer-brand .brand span{font:700 19px Manrope,sans-serif;letter-spacing:-.6px}
+.footer-brand .brand strong{color:#a9d8c7}
+.footer-brand>p,.footer-connect>p{
+  max-width:285px;
+  margin:17px 0 20px;
+  color:rgba(225,244,236,.72);
+  font-size:12px;
+  line-height:1.85;
+}
+.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-col h4{
+  margin:4px 0 7px;
+  color:#a8d7c5;
+  font:700 9px Manrope,sans-serif;
+  letter-spacing:1.65px;
+}
+.footer-col>a{
+  color:rgba(231,246,239,.76);
+  font-size:11px;
+  text-decoration:none;
+  transition:color .2s,transform .2s;
+}
+.footer-col>a:hover{color:#fff;transform:translateX(3px)}
+.footer-note{
+  display:inline-flex;
+  padding:8px 11px;
+  border:1px solid rgba(191,231,214,.2);
+  border-radius:30px;
+  color:#c0e3d3;
+  background:rgba(230,255,244,.06);
+  font-size:9px;
+  letter-spacing:.2px;
+}
+.social-links{display:flex;align-items:center;gap:9px;margin-top:5px}
+.social-links a{
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  color:#d8eee5;
+  border:1px solid rgba(210,240,226,.22);
+  border-radius:50%;
+  background:rgba(232,255,245,.07);
+  transition:background .2s,border-color .2s,transform .2s,color .2s;
+}
+.social-links a:hover{
+  color:#07332c;
+  background:#c5ead8;
+  border-color:#c5ead8;
+  transform:translateY(-3px);
+}
+.social-links svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.social-links svg rect,.social-links svg circle{fill:none}
+.social-links svg .social-fill{fill:currentColor;stroke:none}
+.footer-bottom{
+  min-height:58px;
+  padding:17px 0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  border-top:1px solid rgba(215,244,230,.18);
+  color:rgba(222,241,232,.58);
+  font-size:10px;
+}
+.footer-bottom .credit{display:flex;gap:6px;flex-wrap:wrap}
+.footer-bottom strong{color:#e3f5eb;font-weight:600}
+.footer-bottom>span{text-align:right}
+@media(max-width:760px){
+  .footer{margin-top:82px;padding-top:74px}
+  .footer-wave{height:65px;left:-12%;width:124%;transform:translateY(-72%)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px 22px;padding-bottom:30px}
+  .footer-brand{grid-column:1/-1}
+  .footer-brand>p{max-width:340px}
+  .footer-connect{grid-column:1/-1}
+  .footer-connect>p{margin:4px 0 12px}
+}
+@media(max-width:430px){
+  .footer{padding-top:65px}
+  .footer-top{gap:26px 16px}
+  .footer-col>a{font-size:10px}
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}
+  .footer-bottom>span{text-align:left}
+}
+</style>
+
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a class="brand" href="#top" aria-label="ChatReverse home">
-        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h15A5.5 5.5 0 0 1 34 10.5v12a5.5 5.5 0 0 1-5.5 5.5H19l-8.5 6v-6.3A5.5 5.5 0 0 1 8 22.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M15 14h12M15 20h8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m25.5 26 2.2 2.2 4.5-5" fill="none" stroke="#8fc9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span>Chat<span class="brand-light">Reverse</span></span>
-      </a>
-      <div class="nav-links"><a href="#features">Features</a><a href="#editions">Editions</a><a href="#gallery">Preview</a><a href="#faq">FAQ</a></div>
-      <a class="nav-cta" href="#editions">Get the app <span>↗</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> A NEW WAY TO REVISIT YOUR CHATS</div>
-        <h1>Revisit every<br><span class="gradient-text">conversation.</span></h1>
-        <p class="hero-lead">Import supported conversation exports and revisit them in a familiar, beautifully designed chat-style viewer. ChatReverse is an archive viewer — it does not send messages.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#editions">Explore editions <span>↓</span></a><a class="button button-quiet" href="#features">Discover ChatReverse <span>↗</span></a></div>
-        <div class="hero-proof"><span class="proof-icon">✦</span><span>Conversation archive viewer</span><i></i><span>Three editions to choose from</span></div>
+<header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="38" height="38"><span>Chat<strong>Reverse</strong></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><i></i><i></i></button>
+<div class="nav-links"><a href="#features">Features</a><a href="#editions">Downloads</a><a href="screenshots.html">Screenshots</a><a href="#faq">FAQ</a></div>
+<a class="nav-download" href="#editions">Get the app <span>↗</span></a>
+</nav></header>
+<main id="top">
+<section class="hero wrap">
+<div class="hero-copy">
+<p class="eyebrow"><span></span> YOUR CONVERSATIONS, REVISITED</p>
+<h1>Some moments<br>deserve to be <em>relived.</em></h1>
+<p class="hero-lead">Bring your exported conversations back to life. A private, beautifully organized place to revisit the words that matter.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#editions">Explore downloads <span>↓</span></a><a class="text-link" href="#features">Discover ChatReverse <span>↗</span></a></div>
+<div class="hero-meta"><span><b>✓</b> Your files stay yours</span><span><b>✓</b> Read-only chat experience</span></div>
+</div>
+<div class="hero-visual" aria-label="ChatReverse app preview">
+  <div class="device-stage">
+    <div class="device device-statistics">
+      <div class="device-screen"><img src="assets/screenshots/Screenshot_20261207-194739.jpg" alt="ChatReverse statistics screen" fetchpriority="high"></div>
+      <span class="device-label">STATISTICS</span>
+    </div>
+    <div class="device device-home">
+      <div class="device-screen"><img src="assets/screenshots/Screenshot_20261207-194634.jpg" alt="ChatReverse home dashboard screen" fetchpriority="high"></div>
+      <span class="device-label">HOME</span>
+    </div>
+    <div class="device-caption"><span class="caption-dot"></span> A closer look at your conversations</div>
+  </div>
+</div></section>
+<section class="intro wrap"><p>Not another messaging app. <strong>A personal space for the conversations you want to keep close.</strong></p></section>
+<section class="section wrap" id="features">
+<div class="section-head"><div><p class="eyebrow">MADE FOR YOUR MOMENTS</p><h2>A better way to look back.</h2></div><p>Everything is designed around exploring your own exported chat history, at your pace.</p></div>
+<div class="feature-grid">
+<article class="feature"><span class="feature-icon">▤</span><h3>Familiar chat view</h3><p>Read supported exported conversations in a clear, chat-style layout.</p></article>
+<article class="feature"><span class="feature-icon">◷</span><h3>Conversation insights</h3><p>Explore message activity and participant summaries in one place.</p></article>
+<article class="feature"><span class="feature-icon">✳</span><h3>Personal themes</h3><p>Choose a visual style that makes your archive feel personal.</p></article>
+<article class="feature"><span class="feature-icon">◇</span><h3>Local-first experience</h3><p>Import conversation exports on your device and browse your archive.</p></article>
+</div>
+<p class="note">Available features may differ between editions and versions. Check the release notes for exact details.</p>
+</section>
+<section class="downloads" id="editions"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">CHOOSE YOUR EDITION</p><h2>Find your ChatReverse.</h2></div><p>Three editions, each with its own balance of simplicity and customization.</p></div>
+<div class="edition-grid">
+<article class="edition"><div class="edition-label">LIGHT & QUICK</div><h3>ChatReverse <span>Lite</span></h3><p class="version">Version 2.2.4</p><p>A streamlined edition for a lighter, speed-focused experience.</p><ul><li>Lightweight edition</li><li>Simple, focused experience</li></ul><button class="download-btn" data-download="lite">Download Lite <span>↓</span></button><small>Android APK · 4.81 MB</small></article>
+<article class="edition featured"><div class="edition-label">BALANCED EXPERIENCE</div><h3>ChatReverse</h3><p class="version">Version 2.3.0</p><p>A balanced everyday edition with a thoughtful mix of design and usability.</p><ul><li>Theme-aware interface</li><li>Balanced everyday experience</li></ul><button class="download-btn" data-download="standard">Download Standard <span>↓</span></button><small>Android APK · 4.86 MB</small></article>
+<article class="edition"><div class="edition-label">RICH & EXPRESSIVE</div><h3>ChatReverse <span>Pro</span></h3><p class="version">Version 2.4.3</p><p>A richer visual experience with expanded customization options.</p><ul><li>Expanded visual options</li><li>Richer customization</li></ul><button class="download-btn" data-download="pro">Download Pro <span>↓</span></button><small>Android APK · 10.81 MB</small></article>
+</div>
+<p class="download-status" id="download-status" role="status" aria-live="polite"></p>
+<p class="download-footnote">Downloads are served from official ChatReverse GitHub Releases. Your current page stays open while the APK downloads.</p>
+</div></section>
+<section class="section wrap preview-section" id="preview">
+<div class="section-head"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Inside ChatReverse.</h2></div><a class="text-link" href="screenshots.html">View all screenshots ↗</a></div>
+<div class="preview-grid">
+<a class="preview-card" href="assets/screenshots/Screenshot_20261207-194648.jpg" target="_blank" rel="noopener"><img src="assets/screenshots/Screenshot_20261207-194648.jpg" alt="Conversation overview screen" loading="lazy"><span>Conversation overview</span></a>
+<a class="preview-card" href="assets/screenshots/Screenshot_20261207-194739.jpg" target="_blank" rel="noopener"><img src="assets/screenshots/Screenshot_20261207-194739.jpg" alt="Chat conversation screen" loading="lazy"><span>Chat experience</span></a>
+<a class="preview-card" href="assets/screenshots/Screenshot_20261207-194730.jpg" target="_blank" rel="noopener"><img src="assets/screenshots/Screenshot_20261207-194730.jpg" alt="Theme customization screen" loading="lazy"><span>Personalize your space</span></a>
+</div></section>
+<section class="faq-section wrap" id="faq"><div class="section-head"><div><p class="eyebrow">GOOD TO KNOW</p><h2>Frequently asked.</h2></div></div>
+<div class="faq-list">
+<details><summary>Is ChatReverse a messaging app?</summary><p>No. It imports supported exported conversation files and displays them in a chat-style viewer. It does not send or receive messages.</p></details>
+<details><summary>Where do downloads come from?</summary><p>APK files are hosted as assets on the official ChatReverse GitHub Releases page.</p></details>
+<details><summary>How do I install the APK?</summary><p>Download the APK on your Android device, open the downloaded file and follow Android's installation prompts. Android may ask you to allow installation from the browser or file manager you used.</p></details>
+<details><summary>Are all features available in every edition?</summary><p>Feature availability can vary by edition and version. Refer to the release notes for the exact feature set.</p></details>
+</div></section>
+</main>
+<footer class="footer">
+<div class="footer-wave" aria-hidden="true"></div>
+<div class="footer-inner wrap">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="40" height="40"><span>Chat<strong>Reverse</strong></span></a>
+      <p>Your conversations, kept close.<br>A personal archive for the moments that matter.</p>
+      <div class="social-links" aria-label="Social links">
+        <a href="https://github.com/goodtobeannonymous/ChatReverse" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.2 3.65 1.55.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+        <a href="https://www.facebook.com/Zobayer1706" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14A22 22 0 0 0 14.31 3c-2.46 0-4.14 1.5-4.14 4.25V9.6H7.4v3.2h2.77V21h3.33Z"/></svg></a>
+        <a href="https://www.instagram.com/hey.zobayer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" class="social-fill"/></svg></a>
+        <a href="https://x.com/zobayer1706" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.34L5.62 22H2.5l7.25-8.29L1.8 2h6.4l4.43 6.75L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.42L17.8 20Z"/></svg></a>
+        <a href="mailto:zobayerhasan3201@yahoo.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
       </div>
-      <div class="hero-art" aria-label="ChatReverse app preview">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="float-chip chip-top"><span class="chip-dot"></span> Your memories, organized</div>
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="phone-status"><span>9:41</span><span>●●● ▰</span></div>
-            <div class="mock-head"><span class="mock-back">‹</span><span class="avatar avatar-a">A</span><span class="mock-person"><b>Alex Morgan</b><small>Conversation</small></span><span class="mock-more">···</span></div>
-            <div class="mock-date">TODAY · 10:42 AM</div>
-            <div class="bubble bubble-in">Found our old conversation ✨</div>
-            <div class="bubble bubble-out">No way! That feels like yesterday.</div>
-            <div class="bubble bubble-in">Some moments deserve a second look.</div>
-            <div class="bubble bubble-out">Absolutely. Let's revisit them 💙</div>
-            <div class="mock-date mock-date-bottom">A LITTLE MOMENT, REVISITED</div>
-            <div class="mock-input"><span>READ-ONLY ARCHIVE VIEW</span><span>◉</span></div>
-          </div>
-        </div>
-        <div class="float-chip chip-bottom"><span class="spark">✧</span> A familiar feeling, beautifully restored</div>
-        <div class="hero-glow"></div>
-      </div>
-      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
-    </section>
-
-    <section class="intro-strip container">
-      <div><span class="strip-kicker">THE IDEA</span><p>A personal space to <b>revisit exported conversations</b> — not another messaging app.</p></div>
-      <div class="strip-symbol">✳</div>
-    </section>
-
-    <section class="section container" id="features">
-      <div class="section-heading"><div><div class="eyebrow">BUILT AROUND THE MOMENTS</div><h2>More than a chat log.</h2></div><p>Thoughtfully designed tools that make your exported conversations easier and more enjoyable to explore.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card feature-large"><div class="feature-icon blue">◫</div><div><h3>Conversation, brought back to life.</h3><p>Explore supported exported chat files in a familiar, readable chat-style layout.</p></div><div class="mini-chat"><span class="mini-bubble left">Remember this?</span><span class="mini-bubble right">I do. ✨</span><span class="mini-bubble left short">What a moment.</span></div></article>
-        <article class="feature-card"><div class="feature-icon violet">◈</div><h3>Your interface, your mood.</h3><p>Explore visual themes and make the experience feel like yours.</p><div class="theme-dots"><i></i><i></i><i></i><i></i><i></i></div></article>
-        <article class="feature-card"><div class="feature-icon cyan">⌁</div><h3>See the bigger picture.</h3><p>Conversation statistics and visual summaries help you explore activity at a glance.</p><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-        <article class="feature-card"><div class="feature-icon pink">✧</div><h3>Make it feel personal.</h3><p>Discover customization options, including app icon styles in supported editions.</p><div class="icon-samples"><span>◉</span><span>✦</span><span>◌</span></div></article>
-      </div>
-      <p class="fineprint">Features can vary by edition and version. Check each edition's release notes for the exact feature set.</p>
-    </section>
-
-    <section class="edition-section" id="editions">
-      <div class="container">
-        <div class="section-heading"><div><div class="eyebrow">CHOOSE YOUR EXPERIENCE</div><h2>One app. Three editions.</h2></div><p>Pick the version that matches the way you want to use ChatReverse.</p></div>
-        <div class="edition-grid">
-          <article class="edition-card edition-lite">
-            <div class="edition-top"><span class="edition-symbol">ϟ</span><span class="edition-label">LIGHT & QUICK</span></div>
-            <h3>ChatReverse <span>Lite</span></h3><div class="version">VERSION <b>2.2.4</b></div>
-            <p>A streamlined edition focused on a lighter, speed-oriented experience.</p>
-            <ul><li>Lightweight edition</li><li>Speed-focused experience</li><li>For users who prefer simplicity</li></ul>
-            <a class="button edition-button" data-download="lite" download href="https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.2.4/ChatReverse-Lite-2.2.4.apk" target="_blank" rel="noopener" aria-label="Open ChatReverse Lite 2.2.4 release and APK assets">Download Lite <span>↓</span></a>
-            <small class="edition-note">Android APK · 4.81 MB · Published on GitHub Releases</small>
-          </article>
-          <article class="edition-card edition-standard recommended">
-            <div class="recommended-tag">RECOMMENDED</div>
-            <div class="edition-top"><span class="edition-symbol">◈</span><span class="edition-label">BALANCED EXPERIENCE</span></div>
-            <h3>ChatReverse</h3><div class="version">VERSION <b>2.3.0</b></div>
-            <p>The balanced, everyday edition — a thoughtful mix of design and usability.</p>
-            <ul><li>Balanced everyday experience</li><li>Theme-aware interface</li><li>Designed for regular use</li></ul>
-            <a class="button edition-button" data-download="standard" download href="https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.3.0/ChatReverse-Standard-2.3.0.apk">Download Standard <span>↓</span></a>
-            <small class="edition-note">Android APK · 4.86 MB · Published on GitHub Releases</small>
-          </article>
-          <article class="edition-card edition-pro">
-            <div class="edition-top"><span class="edition-symbol">✧</span><span class="edition-label">RICH & EXPRESSIVE</span></div>
-            <h3>ChatReverse <span>Pro</span></h3><div class="version">VERSION <b>2.4.3</b></div>
-            <p>A more feature-rich visual experience, with a larger app footprint.</p>
-            <ul><li>Richer customization experience</li><li>Expanded visual options</li><li>More resource-intensive</li></ul>
-            <a class="button edition-button" data-download="pro" download href="https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.4.3/ChatReverse-Pro-2.4.3.apk" target="_blank" rel="noopener" aria-label="Open ChatReverse Pro 2.4.3 release and APK assets">Download Pro <span>↓</span></a>
-            <small class="edition-note">Android APK · 10.81 MB · Published on GitHub Releases</small>
-          </article>
-        </div>
-        <p class="edition-disclaimer">Performance depends on your device. Pro includes a richer experience and may feel heavier on lower-powered devices. Release availability is shown on each card and can change as new releases are published.</p>
-        <div class="release-hint"><span>↗</span><span>Downloads are provided through the official <a href="https://github.com/goodtobeannonymous/ChatReverse/releases" target="_blank" rel="noopener">GitHub Releases</a>.</span></div>
-      </div>
-    </section>
-
-    <section class="section container" id="gallery">
-      <div class="section-heading"><div><div class="eyebrow">A CLOSER LOOK</div><h2>Made to be explored.</h2></div><p>A glimpse of the ChatReverse interface, captured from the app.</p></div>
-      <div class="gallery-grid" id="gallery-grid">
-        <button class="gallery-item gallery-tall" data-index="0"><img src="assets/screenshots/Screenshot_20261207-194628.jpg" alt="ChatReverse app screenshot" loading="lazy"><span>01 <b>Explore the experience</b></span></button>
-        <button class="gallery-item" data-index="1"><img src="assets/screenshots/Screenshot_20261207-194634.jpg" alt="ChatReverse app screenshot" loading="lazy"><span>02 <b>Conversation view</b></span></button>
-        <button class="gallery-item" data-index="2"><img src="assets/screenshots/Screenshot_20261207-194648.jpg" alt="ChatReverse app screenshot" loading="lazy"><span>03 <b>Personalize your space</b></span></button>
-        <button class="gallery-item" data-index="3"><img src="assets/screenshots/Screenshot_20261207-194707.jpg" alt="ChatReverse app screenshot" loading="lazy"><span>04 <b>Details that matter</b></span></button>
-        <button class="gallery-item gallery-wide" data-index="4"><img src="assets/screenshots/Screenshot_20261207-194730.jpg" alt="ChatReverse app screenshot" loading="lazy"><span>05 <b>Designed around your memories</b></span></button>
-      </div>
-      <div class="gallery-foot"><span>Selected previews from the original app screenshots</span><button id="show-more">View all screenshots <span>↗</span></button></div>
-    </section>
-
-    <section class="install-section">
-      <div class="container install-inner"><div><div class="eyebrow">GETTING STARTED</div><h2>Ready to revisit<br><span class="gradient-text">your conversations?</span></h2><p>Choose an edition, download its APK from GitHub Releases and install it on your Android device.</p></div><div class="install-steps"><div><b>01</b><span><strong>Choose an edition</strong><small>Lite, Standard or Pro.</small></span></div><div><b>02</b><span><strong>Download the APK</strong><small>Use the official release link.</small></span></div><div><b>03</b><span><strong>Install on Android</strong><small>Follow Android's installation prompts.</small></span></div></div></div>
-    </section>
-
-    <section class="section container" id="faq">
-      <div class="section-heading"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Frequently asked.</h2></div><p>A few quick answers before you get started.</p></div>
-      <div class="faq-list">
-        <details><summary>Is ChatReverse a messaging app?<span>＋</span></summary><p>No. ChatReverse is designed to import supported exported conversation files and display them in a chat-style viewer. It is not a replacement for WhatsApp, Messenger or Instagram.</p></details>
-        <details><summary>Which edition should I choose?<span>＋</span></summary><p>Choose Lite for a lighter, speed-focused edition, Standard for a balanced everyday experience, or Pro for a richer and more resource-intensive experience.</p></details>
-        <details><summary>Where do the APK downloads come from?<span>＋</span></summary><p>Downloads are hosted as assets on the official ChatReverse GitHub Releases page. Always use the release links on this website.</p></details>
-        <details><summary>How do I install an APK?<span>＋</span></summary><p>Download the APK on your Android device, open it and follow Android's installation prompts. Only install apps from sources you trust.</p></details>
-        <details><summary>Are all features available in every edition?<span>＋</span></summary><p>Not necessarily. Features may differ by edition and version. Refer to the matching release notes and the app itself for the exact feature set.</p></details>
-        <details><summary>Does ChatReverse send my messages?<span>＋</span></summary><p>No. ChatReverse is not a messaging service and does not send messages. It is designed to display supported exported conversations. Imported chat exports can contain private information, so only import files you are comfortable keeping on your device.</p></details>
-        <details><summary>Is every edition independently security-audited?<span>＋</span></summary><p>No independent security audit is claimed here. Privacy and compatibility details can differ by build. Review Android permissions and the matching release notes before installing.</p></details>
-      </div>
-    </section>
-
-    <section class="closing container"><div class="closing-orb">✦</div><div class="eyebrow">YOUR STORY, AT YOUR PACE</div><h2>Some conversations<br>are worth revisiting.</h2><a class="button button-primary" href="#editions">Find your edition <span>↑</span></a></section>
-  </main>
-
-  <footer class="footer"><div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h15A5.5 5.5 0 0 1 34 10.5v12a5.5 5.5 0 0 1-5.5 5.5H19l-8.5 6v-6.3A5.5 5.5 0 0 1 8 22.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M15 14h12M15 20h8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span>Chat<span class="brand-light">Reverse</span></span></a><div class="footer-links"><a href="#features">Features</a><a href="#editions">Downloads</a><a href="https://github.com/goodtobeannonymous/ChatReverse" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/goodtobeannonymous/ChatReverse/releases" target="_blank" rel="noopener">Releases ↗</a><a href="https://github.com/goodtobeannonymous/ChatReverse/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy ↗</a></div></div><div class="container footer-bottom"><div><span>Designed and developed by</span><b>Zobayer Hasan</b></div><span>© <span id="year"></span> ChatReverse. All rights reserved.</span></div></footer>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="Close preview">×</button><button class="lightbox-prev" aria-label="Previous screenshot">‹</button><img src="" alt="ChatReverse screenshot preview"><button class="lightbox-next" aria-label="Next screenshot">›</button><div class="lightbox-count"></div></div>
-  <script src="script.js"></script>
-</body>
-</html>
+    </div>
+    <div class="footer-col"><h4>EXPLORE</h4><a href="#features">Features</a><a href="#editions">Downloads</a><a href="screenshots.html">Screenshots</a><a href="#faq">FAQ</a></div>
+    <div class="footer-col"><h4>PROJECT</h4><a href="https://github.com/goodtobeannonymous/ChatReverse">GitHub repository ↗</a><a href="https://github.com/goodtobeannonymous/ChatReverse/releases">All releases ↗</a><a href="https://github.com/goodtobeannonymous/ChatReverse/blob/main/LICENSE">License ↗</a></div>
+    <div class="footer-col footer-connect"><h4>BUILT WITH CARE</h4><p>Designed to make your saved conversations feel familiar again.</p><span class="footer-note">Private by design · Read-only experience</span></div>
+  </div>
+  <div class="footer-bottom"><div class="credit">Designed and developed by <strong>Zobayer Hasan</strong></div><span>© <span id="year"></span> ChatReverse. All rights reserved.</span></div>
+</div></footer>
+<iframe class="download-frame" name="download-frame" title="APK download" tabindex="-1" aria-hidden="true"></iframe>
+<script src="script.js"></script>
+</body></html>
