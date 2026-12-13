@@ -1,195 +1,180 @@
 (() => {
   "use strict";
-
   const OWNER = "goodtobeannonymous";
   const REPO = "ChatReverse";
-  const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases`;
-  const RELEASES_URL = `https://github.com/${OWNER}/${REPO}/releases`;
-  const byId = id => document.getElementById(id);
-
-  const formatCount = value => {
-    const count = Number(value);
-    return Number.isFinite(count) && count >= 0
-      ? Math.floor(count).toLocaleString()
-      : "0";
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`;
+  const MANIFEST = "assets/release-manifest.json";
+  const $ = id => document.getElementById(id);
+  const editions = {
+    lite: { version: "2.2.4", name: "ChatReverse-Lite-2.2.4.apk", size: 5042933, url: "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.2.4/ChatReverse-Lite-2.2.4.apk", release: "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.2.4" },
+    standard: { version: "2.3.0", name: "ChatReverse-Standard-2.3.0.apk", size: 5092145, url: "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.3.0/ChatReverse-Standard-2.3.0.apk", release: "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.3.0" },
+    pro: { version: "2.4.3", name: "ChatReverse-Pro-2.4.3.apk", size: 11332036, url: "https://github.com/goodtobeannonymous/ChatReverse/releases/download/2.4.3/ChatReverse-Pro-2.4.3.apk", release: "https://github.com/goodtobeannonymous/ChatReverse/releases/tag/2.4.3" }
   };
-
+  const formatCount = value => Number.isFinite(Number(value)) ? Math.max(0, Math.floor(Number(value))).toLocaleString() : "—";
+  const formatSize = value => `${(Number(value) / 1048576).toFixed(2)} MB`;
   const formatDate = value => {
-    if (!value) return "Date unavailable";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
-      ? "Date unavailable"
-      : date.toLocaleDateString(undefined, {
-          year: "numeric", month: "short", day: "numeric"
-        });
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? "Date unavailable" : d.toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"});
   };
-
-  const getApks = release => Array.isArray(release?.assets)
-    ? release.assets.filter(asset =>
-        asset &&
-        typeof asset.name === "string" &&
-        asset.name.toLowerCase().endsWith(".apk") &&
-        typeof asset.browser_download_url === "string"
-      )
-    : [];
-
-  const trustedReleaseUrl = value => {
-    try {
-      const url = new URL(value);
-      const prefix = `/${OWNER}/${REPO}/releases`;
-      return url.protocol === "https:" &&
-        url.hostname === "github.com" &&
-        !url.username && !url.password &&
-        (url.pathname === prefix || url.pathname.startsWith(prefix + "/"))
-        ? url.href : null;
-    } catch {
-      return null;
-    }
-  };
-
   const trustedAssetUrl = value => {
     try {
-      const url = new URL(value);
-      return url.protocol === "https:" &&
-        url.hostname === "github.com" &&
-        !url.username && !url.password &&
-        url.pathname.startsWith(`/${OWNER}/${REPO}/releases/download/`)
-        ? url.href : null;
-    } catch {
-      return null;
-    }
+      const u = new URL(value);
+      return u.protocol === "https:" && u.hostname === "github.com" && !u.username && !u.password &&
+        u.pathname.startsWith(`/${OWNER}/${REPO}/releases/download/`) ? u.href : null;
+    } catch { return null; }
   };
-
-  const setDownloadUnavailable = message => {
-    ["downloadButton", "heroDownload"].forEach(id => {
-      const link = byId(id);
-      link.removeAttribute("href");
-      link.setAttribute("aria-disabled", "true");
-      link.classList.add("is-disabled");
-      link.setAttribute("title", message);
-    });
-    byId("downloadMeta").textContent = message;
-  };
-
-  async function loadReleases() {
-    const status = byId("apiStatus");
+  const trustedReleaseUrl = value => {
     try {
-      const response = await fetch(`${API}?per_page=100`, {
-        method: "GET",
-        mode: "cors",
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
-        referrerPolicy: "no-referrer",
-        headers: { Accept: "application/vnd.github+json" }
-      });
-
-      if (!response.ok) {
-        throw new Error(response.status === 404
-          ? "Public repository or releases were not found."
-          : `GitHub API error ${response.status}`);
-      }
-
-      const payload = await response.json();
-      if (!Array.isArray(payload)) throw new Error("Unexpected GitHub response.");
-
-      const releases = payload.filter(release =>
-        release && release.draft !== true
-      );
-      if (!releases.length) throw new Error("No published releases found.");
-
-      const latest = releases[0];
-      const latestAssets = getApks(latest);
-      const countOf = assets => assets.reduce((sum, asset) => {
-        const count = Number(asset.download_count);
-        return sum + (Number.isFinite(count) && count > 0 ? count : 0);
-      }, 0);
-
-      byId("version").textContent = String(latest.tag_name || latest.name || "Latest");
-      byId("date").textContent = `Released ${formatDate(latest.published_at)}`;
-      byId("latest").textContent = formatCount(countOf(latestAssets));
-      byId("total").textContent = formatCount(
-        releases.reduce((sum, release) => sum + countOf(getApks(release)), 0)
-      );
-
-      const list = byId("releaseList");
-      list.replaceChildren();
-
-      releases.slice(0, 8).forEach(release => {
-        const assets = getApks(release);
-        const row = document.createElement("div");
-        row.className = "release";
-
-        const left = document.createElement("div");
-        const name = document.createElement("strong");
-        const subtitle = document.createElement("small");
-        const right = document.createElement("div");
-        const number = document.createElement("b");
-
-        name.textContent = String(release.name || release.tag_name || "Release");
-        subtitle.textContent =
-          `${String(release.tag_name || "")} · ${formatDate(release.published_at)} · ${assets.length} APK asset(s)`;
-        left.append(name, subtitle);
-
-        right.className = "count";
-        number.textContent = formatCount(countOf(assets));
-        right.append(number, document.createTextNode(" downloads"));
-        row.append(left, right);
-        list.append(row);
-      });
-
-      const chosen = latestAssets.find(asset =>
-        /universal|release/i.test(asset.name)
-      ) || latestAssets[0];
-
-      const apkUrl = chosen
-        ? trustedAssetUrl(chosen.browser_download_url)
-        : null;
-
-      if (!chosen || !apkUrl) {
-        setDownloadUnavailable(
-          "No verified APK asset is available in the latest release yet."
-        );
+      const u = new URL(value);
+      return u.protocol === "https:" && u.hostname === "github.com" && !u.username && !u.password &&
+        u.pathname.startsWith(`/${OWNER}/${REPO}/releases/tag/`) ? u.href : null;
+    } catch { return null; }
+  };
+  function applyEdition(key, item) {
+    const download = document.querySelector(`[data-edition-download="${key}"]`);
+    const version = document.querySelector(`[data-version="${key}"]`);
+    const meta = document.querySelector(`[data-edition-meta="${key}"]`);
+    const release = document.querySelector(`[data-release-link="${key}"]`);
+    const safeAsset = trustedAssetUrl(item.url);
+    const safeRelease = trustedReleaseUrl(item.release);
+    if (version) version.textContent = item.version;
+    if (meta) meta.textContent = `Android APK · ${formatSize(item.size)} · v${item.version}`;
+    if (download) {
+      if (safeAsset) {
+        download.href = safeAsset;
+        download.removeAttribute("aria-disabled");
+        download.classList.remove("is-disabled");
+        download.setAttribute("download", item.name);
       } else {
-        ["downloadButton", "heroDownload"].forEach(id => {
-          const link = byId(id);
-          link.href = apkUrl;
-          link.removeAttribute("aria-disabled");
-          link.classList.remove("is-disabled");
-          link.setAttribute("download", chosen.name);
-          link.setAttribute("rel", "noopener noreferrer");
-        });
-
-        const size = Number(chosen.size);
-        const sizeText = Number.isFinite(size) && size > 0
-          ? ` · ${(size / 1048576).toFixed(1)} MB` : "";
-        byId("downloadMeta").textContent =
-          `${String(latest.tag_name || latest.name || "Latest")} · ${chosen.name}${sizeText}`;
+        download.removeAttribute("href");
+        download.setAttribute("aria-disabled", "true");
+        download.classList.add("is-disabled");
       }
-
-      byId("downloadDesc").textContent =
-        `Download ChatReverse ${String(latest.tag_name || "")} for Android directly from the official release asset.`;
-
-      status.textContent =
-        `Live GitHub data · ${releases.length} published releases checked (maximum 100) · APK asset downloads only`;
-      status.className = "status";
-    } catch (error) {
-      byId("version").textContent = "Unavailable";
-      byId("date").textContent = "Check again later";
-      byId("total").textContent = "—";
-      byId("latest").textContent = "—";
-      byId("releaseList").replaceChildren();
-      status.textContent =
-        "Live release details are temporarily unavailable. The direct APK link cannot be verified right now; please try again later.";
-      status.className = "status error";
-      setDownloadUnavailable("Direct APK download is temporarily unavailable.");
+    }
+    if (release && safeRelease) release.href = safeRelease;
+  }
+  async function loadManifest() {
+    const response = await fetch(MANIFEST, {method:"GET", credentials:"omit", cache:"no-cache"});
+    if (!response.ok) throw new Error("Release manifest unavailable");
+    const records = await response.json();
+    if (!Array.isArray(records)) throw new Error("Invalid release manifest");
+    for (const record of records) {
+      const key = String(record.edition || "").toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(editions, key)) continue;
+      const assetUrl = trustedAssetUrl(record.download_url);
+      const releaseUrl = trustedReleaseUrl(record.release_url);
+      if (!assetUrl || !releaseUrl || !/^\\d+\\.\\d+\\.\\d+$/.test(String(record.version || ""))) continue;
+      editions[key] = {
+        version: String(record.version),
+        name: String(record.filename || ""),
+        size: Number(record.size_bytes) || editions[key].size,
+        url: assetUrl,
+        release: releaseUrl
+      };
     }
   }
-
-  byId("year").textContent = String(new Date().getFullYear());
+  function applyFallback() {
+    Object.entries(editions).forEach(([key, item]) => applyEdition(key, item));
+    const status = $("apiStatus");
+    if (status) {
+      status.textContent = "Edition links and versions are available from the verified repository manifest. Live download counters may be temporarily unavailable.";
+      status.className = "status";
+    }
+    $("version").textContent = editions.pro.version;
+    $("date").textContent = "Latest published edition · Pro";
+    $("total").textContent = "—";
+    $("latest").textContent = "—";
+    $("releaseList").replaceChildren();
+    Object.entries(editions).forEach(([key, item]) => {
+      const row = document.createElement("div");
+      row.className = "release";
+      const left = document.createElement("div");
+      const name = document.createElement("strong");
+      const detail = document.createElement("small");
+      const right = document.createElement("div");
+      name.textContent = `ChatReverse ${key[0].toUpperCase()}${key.slice(1)} · ${item.version}`;
+      detail.textContent = `${item.name} · ${formatSize(item.size)}`;
+      right.className = "count";
+      right.textContent = "Official APK";
+      left.append(name, detail);
+      row.append(left, right);
+      $("releaseList").append(row);
+    });
+    $("downloadDesc").textContent = "Choose Lite, Standard or Pro above to download its verified APK directly.";
+    $("downloadMeta").textContent = "Three edition-specific APK links are available above.";
+    ["downloadButton", "heroDownload"].forEach(id => {
+      const link = $(id);
+      if (link) {
+        link.href = "#editions";
+        link.removeAttribute("aria-disabled");
+        link.classList.remove("is-disabled");
+      }
+    });
+  }
+  async function loadReleases() {
+    try { await loadManifest(); } catch (_) { /* Use the built-in verified defaults. */ }
+    applyFallback();
+    try {
+      const response = await fetch(API, {
+        method: "GET", mode: "cors", credentials: "omit", cache: "no-store",
+        redirect: "error", referrerPolicy: "no-referrer",
+        headers: {Accept: "application/vnd.github+json"}
+      });
+      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+      const payload = await response.json();
+      if (!Array.isArray(payload)) throw new Error("Unexpected release response");
+      const releases = payload.filter(r => r && r.draft !== true && r.prerelease !== true);
+      if (!releases.length) throw new Error("No published releases");
+      const keys = { "2.2.4": "lite", "2.3.0": "standard", "2.4.3": "pro" };
+      let total = 0;
+      let latestCount = 0;
+      let latestRelease = null;
+      for (const release of releases) {
+        const apks = Array.isArray(release.assets) ? release.assets.filter(a =>
+          a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk") &&
+          typeof a.browser_download_url === "string" && trustedAssetUrl(a.browser_download_url)
+        ) : [];
+        const count = apks.reduce((sum,a) => sum + (Number.isFinite(Number(a.download_count)) ? Number(a.download_count) : 0), 0);
+        total += count;
+        if (!latestRelease) { latestRelease = release; latestCount = count; }
+        const key = keys[String(release.tag_name || "")];
+        if (key) {
+          const expected = editions[key];
+          const asset = apks.find(a => a.name === expected.name);
+          if (asset) {
+            applyEdition(key, {...expected, url: asset.browser_download_url, size: asset.size || expected.size, version: String(release.tag_name), release: release.html_url || expected.release});
+          }
+        }
+      }
+      if (latestRelease) {
+        $("version").textContent = String(latestRelease.tag_name || latestRelease.name || "Latest");
+        $("date").textContent = `Latest published · ${formatDate(latestRelease.published_at)}`;
+        $("latest").textContent = formatCount(latestCount);
+        $("total").textContent = formatCount(total);
+      }
+      const list = $("releaseList");
+      list.replaceChildren();
+      releases.slice(0, 8).forEach(release => {
+        const apks = Array.isArray(release.assets) ? release.assets.filter(a => a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk")) : [];
+        const count = apks.reduce((sum,a) => sum + (Number.isFinite(Number(a.download_count)) ? Number(a.download_count) : 0), 0);
+        const row = document.createElement("div"); row.className = "release";
+        const left = document.createElement("div"); const name = document.createElement("strong"); const detail = document.createElement("small");
+        const right = document.createElement("div"); right.className = "count";
+        name.textContent = String(release.name || release.tag_name || "ChatReverse release");
+        detail.textContent = `${String(release.tag_name || "")} · ${formatDate(release.published_at)} · ${apks.length} APK asset(s)`;
+        right.textContent = `${formatCount(count)} downloads`;
+        left.append(name, detail); row.append(left, right); list.append(row);
+      });
+      $("apiStatus").textContent = `Live GitHub data · ${releases.length} published releases checked · APK asset downloads only`;
+      $("apiStatus").className = "status";
+      $("downloadDesc").textContent = "Choose an edition above, or use the latest release details to review all published builds.";
+    } catch (error) {
+      // Static verified edition details remain available when GitHub rate limits are reached.
+      $("apiStatus").textContent = "Live release counters are temporarily unavailable. Verified edition versions and direct APK links remain available above.";
+      $("apiStatus").className = "status error";
+    }
+  }
+  const year = $("year");
+  if (year) year.textContent = String(new Date().getFullYear());
   loadReleases();
-
-  // These are casual-copy deterrents only, not security boundaries.
-  document.addEventListener("contextmenu", event => event.preventDefault());
-  document.addEventListener("copy", event => event.preventDefault());
 })();

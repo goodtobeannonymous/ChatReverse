@@ -1,18 +1,36 @@
-# ChatReverse Official Website — Professional Feature & Privacy Edition
+# ChatReverse Official Website — Edition & Creator Update
 
-Upload all five files (`index.html`, `styles.css`, `app.js`, `SECURITY.md`, and this `README.md`) to the root of the GitHub Pages website repository, replacing the previous website files.
+This package updates the existing ChatReverse website while preserving the Aurora Glassmorphism direction and the existing GitHub Pages project.
 
-Enable GitHub Pages: **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
+## Files
+- `index.html` — website structure, edition cards, real screenshot gallery, creator footer.
+- `styles.css` — responsive styling and icon/card treatments.
+- `app.js` — verified edition links, GitHub release counters, and fallback behaviour.
+- `assets/favicon.svg` — repository ChatReverse mark.
+- `assets/release-manifest.json` — verified Lite, Standard and Pro release metadata.
+- `SECURITY.md` — security notes.
 
-## What's updated
-- Preserves the existing ChatReverse Aurora/glass design, hero, phone mockup, release panel and direct APK download flow.
-- Expands the product showcase to 15 responsive feature cards.
-- Adds a prominent on-device privacy section and clarifies that core chat processing works offline after installation.
-- Adds a multi-column creator footer with Explore, Resources and social links. Facebook and Instagram link to the creator profiles supplied for this site; other social icons are visual placeholders until their URLs are available.
-- Keeps mobile overflow safeguards and the restrictive same-origin Content Security Policy.
-- Keeps anonymous, read-only GitHub release API requests and validates APK links before enabling direct download buttons.
+## Verified editions (repository checked 13 Dec 2026)
+- Lite 2.2.4 — 4.81 MB — `ChatReverse-Lite-2.2.4.apk`
+- Standard 2.3.0 — 4.86 MB — `ChatReverse-Standard-2.3.0.apk`
+- Pro 2.4.3 — 10.81 MB — `ChatReverse-Pro-2.4.3.apk`
 
-## Privacy wording
-The app privacy statement describes chat-file handling inside ChatReverse. The website itself connects to GitHub to retrieve public release information and provide downloads; this does not upload visitors' chat files. Keep the app's published privacy policy aligned with its actual implementation and permissions.
+The edition download buttons point directly to the APK release assets, not the GitHub release overview page. The JavaScript validates every asset URL against the expected HTTPS GitHub repository path before enabling it.
 
-GitHub download figures are APK asset-download counts, not unique visitors or confirmed installations. The page checks up to 100 published releases per request.
+## Existing screenshot assets
+The repository already contains 23 original app screenshots under `assets/screenshots/`. Keep that folder when copying these files into the repository. The gallery uses six of those original screenshots and does not generate fake app screens.
+
+## Creator links
+- Facebook: https://www.facebook.com/Zobayer1706
+- Instagram: https://www.instagram.com/hey.zobayer/
+- GitHub: https://github.com/goodtobeannonymous
+
+Only these destinations are linked. No unconfirmed YouTube, X, Telegram or LinkedIn URLs have been invented.
+
+## Deploy
+Copy the package contents into the existing `goodtobeannonymous/ChatReverse` repository root, replacing only the website files. Do not delete the Android project, workflows, release files, or `assets/screenshots/` folder. Commit and push to the configured GitHub Pages branch/workflow.
+
+## Notes
+- GitHub's anonymous API can be rate-limited. If that happens, the three verified edition cards remain available using the repository manifest; only live counters become unavailable.
+- Download counts are GitHub APK asset-download counts, not unique users or confirmed installs.
+- The site connects to GitHub for public release metadata. This is separate from local chat processing inside the Android app.
