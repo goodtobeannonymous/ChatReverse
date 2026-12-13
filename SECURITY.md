@@ -37,3 +37,9 @@
 ## Download-count meaning
 
 The count is GitHub's APK asset-download count, not unique people or confirmed installs. It does not require a personal access token.
+
+
+## Social links and privacy presentation
+- The Facebook and Instagram links point to creator-supplied profile URLs. Other social icons are intentionally non-destination placeholders and do not send visitors to third-party sites.
+- The privacy section distinguishes app-side local chat processing from this static website's public GitHub release lookup.
+- Feature descriptions are product summaries; verify them against the shipped app build before publishing any future feature changes.

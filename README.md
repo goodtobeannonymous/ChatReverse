@@ -1,26 +1,18 @@
-# ChatReverse Official Website
+# ChatReverse Official Website — Professional Feature & Privacy Edition
 
-This package restores the original ChatReverse website design from the supplied ZIP and applies targeted fixes without redesigning its layout or branding.
+Upload all five files (`index.html`, `styles.css`, `app.js`, `SECURITY.md`, and this `README.md`) to the root of the GitHub Pages website repository, replacing the previous website files.
 
-## Upload
+Enable GitHub Pages: **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
 
-Upload these five files to the root of the GitHub Pages website repository, replacing the existing website files:
+## What's updated
+- Preserves the existing ChatReverse Aurora/glass design, hero, phone mockup, release panel and direct APK download flow.
+- Expands the product showcase to 15 responsive feature cards.
+- Adds a prominent on-device privacy section and clarifies that core chat processing works offline after installation.
+- Adds a multi-column creator footer with Explore, Resources and social links. Facebook and Instagram link to the creator profiles supplied for this site; other social icons are visual placeholders until their URLs are available.
+- Keeps mobile overflow safeguards and the restrictive same-origin Content Security Policy.
+- Keeps anonymous, read-only GitHub release API requests and validates APK links before enabling direct download buttons.
 
-- `index.html`
-- `styles.css`
-- `app.js`
-- `README.md`
-- `SECURITY.md`
+## Privacy wording
+The app privacy statement describes chat-file handling inside ChatReverse. The website itself connects to GitHub to retrieve public release information and provide downloads; this does not upload visitors' chat files. Keep the app's published privacy policy aligned with its actual implementation and permissions.
 
-Keep GitHub Pages configured to deploy from the intended branch and `/ (root)`.
-
-## What changed
-
-- Preserved the original ZIP's layout, colours, typography, hero artwork, cards, preview, release section, privacy section and footer.
-- Fixed narrow-screen horizontal overflow and responsive layout edge cases.
-- Removed inline styles so the strict Content Security Policy can work as intended.
-- Kept the GitHub API integration anonymous and read-only.
-- APK buttons now point to the verified latest APK asset URL, not the GitHub Releases HTML page. If the API cannot verify an APK, the buttons are safely disabled rather than sending visitors to a webpage.
-- The copy/context-menu deterrents remain optional friction only; they are not security protection.
-
-No GitHub token or other secret is required in the website.
+GitHub download figures are APK asset-download counts, not unique visitors or confirmed installations. The page checks up to 100 published releases per request.
