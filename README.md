@@ -1,22 +1,26 @@
-# ChatReverse Official Website
+# ChatReverse — Dual Website Repository
 
-Static, responsive GitHub Pages website for ChatReverse.
+Two static websites run from one GitHub Pages repository:
 
-## Publish
-Upload the contents of this folder to the repository's GitHub Pages publishing branch (the same branch/path currently serving the site). Keep the `assets` folder structure unchanged.
+- Classic website: https://goodtobeannonymous.github.io/ChatReverse/
+- Editorial portal: https://goodtobeannonymous.github.io/ChatReverse/portal/
 
-## Files
-- `index.html` — clean landing page
-- `screenshots.html` — full screenshot gallery
-- `styles.css` — responsive styling
-- `script.js` — mobile navigation and direct APK download actions
-- `assets/screenshots/` — original app screenshots
-- `assets/release-manifest.json` — supplied release metadata
+## Structure
+- `/index.html`, `/styles.css`, `/app.js`: classic website
+- `/portal/index.html`, `/portal/portal.css`, `/portal/portal.js`: new portal
+- `/assets/`: shared release manifest, favicon and screenshot assets
+- `/portal/assets/`: portal-local icon and favicon
+- `/.github/workflows/`: release manifest refresh workflow
 
-## APK downloads
-The three buttons link directly to the verified APK assets in the official GitHub Releases:
-- Lite 2.2.4: `chatreverse-lite-v2.2.4.apk`
-- Standard 2.3.0: `chatreverse-standard.apk`
-- Pro 2.4.3: `chatreverse-pro.apk`
+## Features
+- Responsive layouts and mobile navigation
+- Cross-navigation between both websites
+- Classic and portal editions/download information
+- Manifest-validated GitHub APK release links
+- Real app screenshot gallery in the portal
+- Creator links for Zobayer Hasan
 
-The buttons target a hidden iframe so the landing page remains open while the browser starts the download. The browser may still apply its normal download/security prompts.
+## Upload
+See `UPLOAD-GUIDE-BN.md`. Upload the extracted files into the existing repository. Do not delete the existing `assets/screenshots/` directory; it contains the 23 real app screenshots referenced by the websites.
+
+This is a static website package, not the Android app's build source.

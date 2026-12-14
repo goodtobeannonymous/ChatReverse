@@ -1,0 +1,6 @@
+ChatReverse GitHub Pages
+/                         -> Classic website
+/portal/                  -> New editorial portal
+/assets/release-manifest.json -> Shared release data
+/assets/screenshots/      -> Existing GitHub screenshot directory (keep it)
+Both sites run from one repository and one Pages deployment.
